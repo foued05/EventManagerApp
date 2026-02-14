@@ -1,0 +1,32 @@
+@page "/register"
+@using System.ComponentModel.DataAnnotations
+@inject EventManagerApp.Services.UserSessionService Session
+
+<h3>User Registration</h3>
+
+<EditForm Model="@userModel" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    <InputText @bind-Value="userModel.Name" placeholder="Enter Name" />
+    <button type="submit">Login</button>
+</EditForm>
+
+@if (Session.IsLoggedIn)
+{
+    <p>Welcome @Session.UserName!</p>
+}
+
+@code {
+    private UserModel userModel = new UserModel();
+
+    public class UserModel
+    {
+        [Required]
+        public string Name { get; set; }
+    }
+
+    private void HandleValidSubmit()
+    {
+        Session.UserName = userModel.Name;
+    }
+}

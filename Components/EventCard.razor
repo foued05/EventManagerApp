@@ -1,0 +1,38 @@
+@using EventManagerApp.Models
+@inject EventManagerApp.Services.UserSessionService Session
+
+<div class="card">
+    <h3>@EventItem.Title</h3>
+    <p>Location: @EventItem.Location</p>
+    <p>
+        Price:
+        @if (EventItem.IsDiscounted)
+        {
+            <span style="color:red">@EventItem.Price.ToString("C") (Discount)</span>
+        }
+        else
+        {
+            <span>@EventItem.Price.ToString("C")</span>
+        }
+    </p>
+    <p>Attendees: @EventItem.Attendees</p>
+    <button @onclick="Register">Register</button>
+</div>
+
+@code {
+    [Parameter]
+    public Event EventItem { get; set; }
+
+    private void Register()
+    {
+        if (Session.IsLoggedIn)
+        {
+            EventItem.Attendees++;
+        }
+    }
+
+    protected override bool ShouldRender()
+    {
+        return true;
+    }
+}

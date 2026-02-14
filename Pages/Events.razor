@@ -1,0 +1,27 @@
+@page "/events"
+@using EventManagerApp.Models
+
+<h2>Events</h2>
+
+<EventCard EventItem="@event1" />
+<EventCard EventItem="@event2" />
+
+@code {
+    private Event event1 = new Event
+    {
+        Title = "Tech Conference",
+        Location = "Paris",
+        Price = 150,
+        IsDiscounted = true,
+        Attendees = 10
+    };
+
+    private Event event2 = new Event
+    {
+        Title = "AI Workshop",
+        Location = "London",
+        Price = 200,
+        IsDiscounted = false,
+        Attendees = 5
+    };
+}
